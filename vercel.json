@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["hnd1"],
+  "crons": [
+    { "path": "/api/cron/reminder", "schedule": "0 12 * * *" },
+    { "path": "/api/cron/rank", "schedule": "0 0 * * *" }
+  ]
+}

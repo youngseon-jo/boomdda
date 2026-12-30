@@ -1,0 +1,9 @@
+<resources>
+    <color name="boomdda_paper">#F8F7F1</color>
+
+    <style name="Theme.Boomdda" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/boomdda_paper</item>
+        <item name="android:statusBarColor">@color/boomdda_paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>
