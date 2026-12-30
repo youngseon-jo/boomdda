@@ -19,8 +19,8 @@ const push = (text: string, at: string, amount: number, merchant: string, cancel
 });
 const openCancels = async () => (await me.db.from("push_events").select("id,target_entry_id")
   .eq("kind", "cancel").is("resolved_at", null).order("id")).data ?? [];
-const entry = async (merchant: string) => (await me.db.from("entries")
-  .select("id,review_status,counted_amount,canceled_at,trashed_at").eq("raw_merchant", merchant).single()).data!;
+const entry = async (merchant: string) => (await admin.from("entries")
+  .select("id,review_status,counted_amount,canceled_at,trashed_at").eq("user_id", me.id).eq("raw_merchant", merchant).single()).data!;
 
 beforeAll(async () => {
   const email = `pc-${run}@example.test`;

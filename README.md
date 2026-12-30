@@ -27,6 +27,7 @@
 | 주제 | 파일 |
 |---|---|
 | 친구의 지출은 볼 수만 있고 고칠 수 없으며, 휴지통은 본인만 보는 행 단위 권한(RLS) | [초기 정책](supabase/migrations/20261201000000_init.sql), [휴지통 정책](supabase/migrations/20261230000100_trash_owner_only.sql), [테스트](tests/trash-privacy.test.ts) |
+| 이름을 바꾼 지출의 원래 가맹점명은 친구가 읽지 못하는 열 단위 권한 | [정책](supabase/migrations/20261231000000_merchant_owner_only.sql), [테스트](tests/merchant-privacy.test.ts) |
 | 카드 앱과 간편결제 앱이 함께 알린 같은 결제 찾기(다른 앱에서 30초 안에 온 알림의 승인·취소 구분, 금액, 가맹점이 같으면 한 건) | [중복 판정](supabase/migrations/20261218000000_card_near_duplicate.sql) |
 | 카드 알림 문구에서 금액, 가맹점, 취소 읽기 | [lib/push-ledger.ts](lib/push-ledger.ts), [테스트](tests/push-ledger.test.ts) |
 | 카드 내역 사진 판독과 하루 한도(판독을 요청한 뒤 실패한 것도 셉니다) | [API](app/api/photo-read/route.ts), [한도](supabase/migrations/20261230000200_photo_read_limit.sql), [테스트](tests/photo-read-limit.test.ts) |
@@ -38,7 +39,7 @@ TypeScript, React, Next.js, Tailwind CSS, Supabase(PostgreSQL), Vitest, PWA, And
 
 ## 실행
 
-Node.js 22.12 이상(22.x), 24.x, 26 이상 중 하나가 필요합니다. 기본 테스트는 계정이나 키 없이 바로 돌릴 수 있습니다. 휴지통 권한과 사진 판독 한도는 메모리 안의 PostgreSQL(PGlite)에 마이그레이션을 모두 적용해 확인합니다.
+Node.js 22.12 이상(22.x), 24.x, 26 이상 중 하나가 필요합니다. 기본 테스트는 계정이나 키 없이 바로 돌릴 수 있습니다. 휴지통과 가맹점명 권한, 사진 판독 한도는 메모리 안의 PostgreSQL(PGlite)에 마이그레이션을 모두 적용해 확인합니다.
 
 ```bash
 npm ci

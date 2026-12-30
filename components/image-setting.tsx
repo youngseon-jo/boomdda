@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { limeButton } from "@/lib/button-styles";
 import { clampOffset, cropRect, cropScale } from "@/lib/image-crop";
+import { trustedImageUrl } from "@/lib/image-url";
 
 const VIEW = 260; // crop frame, px
 const OUT = 512; // saved image edge, px
@@ -51,7 +52,7 @@ export function ImageSetting({
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const shown = remove ? null : preview ?? current;
+  const shown = remove ? null : preview ?? trustedImageUrl(current);
   const scale = natural ? cropScale(natural.w, natural.h, VIEW, zoom) : 0;
 
   useEffect(() => {
@@ -181,7 +182,7 @@ export function ImageSetting({
               dialog.current?.close();
               input.current?.click();
             }}>사진 변경</button>
-            {canReset && shown && <button type="button" className="min-h-11 rounded-lg bg-soft px-3 text-left text-sm font-bold text-red"
+            {canReset && (preview || (current && !remove)) && <button type="button" className="min-h-11 rounded-lg bg-soft px-3 text-left text-sm font-bold text-red"
               onClick={() => {
                 cancel();
                 setRemove(!!current);

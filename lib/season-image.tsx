@@ -2,19 +2,16 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { trustedImageUrl } from "@/lib/image-url";
 import { won } from "@/lib/ledger";
 import type { Season } from "@/lib/season";
 
 const palette = { paper: "#f8f7f1", card: "#fffefa", ink: "#20231e", muted: "#5f6559", line: "#e4e1d7", hero: "#242d24", lime: "#e5f49d" };
 
 async function avatarImage(raw: string | null) {
-  if (!raw) return null;
+  const url = trustedImageUrl(raw);
+  if (!url) return null;
   try {
-    const url = new URL(raw.replace(/^http:\/\/(?=(?:[a-z0-9-]+\.)*kakaocdn\.net\/)/i, "https://"));
-    const storageHost = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!).hostname;
-    const allowed = (url.hostname === storageHost && url.pathname.startsWith("/storage/v1/object/public/avatars/")) ||
-      /^(?:[a-z0-9-]+\.)*kakaocdn\.net$/i.test(url.hostname);
-    if (url.protocol !== "https:" || url.port || !allowed) return null;
     const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(4000), cache: "no-store" });
     const type = response.headers.get("content-type")?.split(";")[0];
     if (!response.ok || !type || !["image/jpeg", "image/png"].includes(type)) return null;

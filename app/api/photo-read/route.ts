@@ -96,13 +96,12 @@ export async function POST(request: Request) {
     const dates = [...new Set(rows.flatMap((row) => row.date ? [row.date] : []))];
     if (!dates.length) return Response.json({ rows });
     const [entries, aliases] = await Promise.all([
-      supabase.from("entries").select("date,amount,name,raw_merchant").eq("user_id", data.claims.sub)
-        .is("trashed_at", null).is("canceled_at", null).in("date", dates),
+      supabase.rpc("my_entry_merchants", { p_dates: dates }),
       supabase.from("merchant_aliases").select("raw_merchant,name").eq("user_id", data.claims.sub),
     ]);
     if (entries.error || aliases.error) return Response.json({ rows, duplicateCheckUnavailable: true });
     const names = new Map(aliases.data.map((alias) => [alias.raw_merchant, alias.name]));
-    const existing = new Set(entries.data.flatMap((entry) => [
+    const existing = new Set((entries.data as { date: string; amount: number; name: string; raw_merchant: string | null }[]).flatMap((entry) => [
       photoDuplicateKey(entry.date, entry.amount, entry.name),
       photoDuplicateKey(entry.date, entry.amount, entry.raw_merchant ?? ""),
     ]).filter(Boolean));
